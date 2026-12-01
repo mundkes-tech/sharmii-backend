@@ -47,7 +47,7 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.CONFLICT, ex.getMessage(), request);
     }
 
-    @ExceptionHandler({OrderNotFoundException.class, PaymentNotFoundException.class})
+    @ExceptionHandler({OrderNotFoundException.class, PaymentNotFoundException.class, LocationNotFoundException.class})
     public ResponseEntity<ErrorResponse> handleNotFound(
             RuntimeException ex,
             HttpServletRequest request
