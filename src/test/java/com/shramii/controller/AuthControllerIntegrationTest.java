@@ -34,9 +34,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration,org.springframework.boot.autoconfigure.data.mongo.MongoDataAutoConfiguration",
         "app.jwt.secret=integration-test-secret-key-at-least-32-chars",
         "app.jwt.expiration-ms=3600000",
-        "app.razorpay.key-id=test_key",
-        "app.razorpay.key-secret=test_secret",
-        "app.razorpay.webhook-secret=test_webhook"
+        "app.stripe.secret-key=sk_test_integration_test",
+        "app.stripe.webhook-secret=whsec_test_integration_test",
+        "app.stripe.currency=inr",
+        "app.stripe.success-url=http://localhost:8081/payments/success?session_id={CHECKOUT_SESSION_ID}",
+        "app.stripe.cancel-url=http://localhost:8081/payments/cancel"
 })
 class AuthControllerIntegrationTest {
 

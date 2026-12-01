@@ -47,20 +47,32 @@ public class GlobalExceptionHandler {
         return buildResponse(HttpStatus.CONFLICT, ex.getMessage(), request);
     }
 
-    @ExceptionHandler(OrderNotFoundException.class)
+    @ExceptionHandler({OrderNotFoundException.class, PaymentNotFoundException.class})
     public ResponseEntity<ErrorResponse> handleNotFound(
-            OrderNotFoundException ex,
+            RuntimeException ex,
             HttpServletRequest request
     ) {
         return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage(), request);
     }
 
-    @ExceptionHandler({InvalidAgentException.class, MethodArgumentTypeMismatchException.class})
+    @ExceptionHandler({
+            InvalidAgentException.class,
+            PaymentVerificationException.class,
+            MethodArgumentTypeMismatchException.class
+    })
     public ResponseEntity<ErrorResponse> handleBadRequest(
             RuntimeException ex,
             HttpServletRequest request
     ) {
         return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request);
+    }
+
+    @ExceptionHandler(PaymentGatewayException.class)
+    public ResponseEntity<ErrorResponse> handleGatewayFailure(
+            PaymentGatewayException ex,
+            HttpServletRequest request
+    ) {
+        return buildResponse(HttpStatus.BAD_GATEWAY, ex.getMessage(), request);
     }
 
     @ExceptionHandler({InvalidCredentialsException.class, BadCredentialsException.class})

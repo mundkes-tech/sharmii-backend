@@ -34,10 +34,10 @@ public class Payment {
     private Order order;
 
     @Column(nullable = false, unique = true)
-    private String razorpayOrderId;
+    private String stripeSessionId;
 
     @Column(unique = true)
-    private String razorpayPaymentId;
+    private String stripePaymentIntentId;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
