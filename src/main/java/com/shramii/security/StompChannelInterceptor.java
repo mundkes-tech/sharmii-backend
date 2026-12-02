@@ -77,7 +77,7 @@ public class StompChannelInterceptor implements ChannelInterceptor {
             return;
         }
         Long orderId = parseOrderTopicId(destination);
-        if (!canSubscribeToOrder(orderId, user)) {
+        if (!orderRepository.isAccessibleBy(orderId, user.id(), user.role())) {
             log.warn("STOMP SUBSCRIBE denied userId={} orderId={}", user.id(), orderId);
             throw new AccessDeniedException("Not authorized for order subscription");
         }
@@ -97,14 +97,6 @@ public class StompChannelInterceptor implements ChannelInterceptor {
         } catch (NumberFormatException ex) {
             throw new AccessDeniedException("Malformed order id in destination");
         }
-    }
-
-    private boolean canSubscribeToOrder(Long orderId, AuthenticatedUser user) {
-        return switch (user.role()) {
-            case ADMIN -> orderRepository.existsById(orderId);
-            case CUSTOMER -> orderRepository.existsByIdAndCustomerId(orderId, user.id());
-            case AGENT -> orderRepository.existsByIdAndAgentId(orderId, user.id());
-        };
     }
 
     private AuthenticatedUser requireAuthenticatedUser(StompHeaderAccessor accessor) {

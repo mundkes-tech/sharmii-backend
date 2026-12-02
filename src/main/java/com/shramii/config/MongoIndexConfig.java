@@ -3,6 +3,7 @@ package com.shramii.config;
 import com.shramii.entity.LocationPing;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,6 +16,7 @@ import java.time.Duration;
 
 @Slf4j
 @Configuration
+@ConditionalOnBean(MongoTemplate.class)
 @EnableConfigurationProperties(TrackingProperties.class)
 public class MongoIndexConfig {
 

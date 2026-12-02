@@ -6,6 +6,11 @@ import java.time.Duration;
 
 @ConfigurationProperties(prefix = "app.tracking")
 public record TrackingProperties(
-        Duration pingTtl
+        Duration pingTtl,
+        Double minMoveMeters
 ) {
+
+    public double effectiveMinMoveMeters() {
+        return minMoveMeters != null ? minMoveMeters : 5.0;
+    }
 }

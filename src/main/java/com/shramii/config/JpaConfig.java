@@ -4,7 +4,6 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.FilterType;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
-import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
 
 @Configuration
 @EnableJpaRepositories(
@@ -14,6 +13,5 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
                 pattern = "com\\.shramii\\.repository\\.mongo\\..*"
         )
 )
-@EnableMongoRepositories(basePackages = "com.shramii.repository.mongo")
-public class PersistenceConfig {
+public class JpaConfig {
 }

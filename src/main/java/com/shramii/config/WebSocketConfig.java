@@ -13,7 +13,7 @@ import org.springframework.web.socket.config.annotation.WebSocketTransportRegist
 
 @Configuration
 @EnableWebSocketMessageBroker
-@EnableConfigurationProperties(WebSocketProperties.class)
+@EnableConfigurationProperties({WebSocketProperties.class, TrackingProperties.class})
 @RequiredArgsConstructor
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
